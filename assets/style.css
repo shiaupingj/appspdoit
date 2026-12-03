@@ -578,6 +578,61 @@ img { max-width: 100%; display: block; }
   justify-content: center;
 }
 .feature-media--shot img { width: 100%; height: 100%; object-fit: contain; }
+
+/* 標籤上的 NEW 標記（呼應版本更新的「最新」徽章） */
+.chip-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--brand) 16%, var(--bg-card));
+}
+.new-tag {
+  font-family: var(--font-latin);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: .4px;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-fg);
+}
+
+/* 模式卡＋截圖輪播（IRA 02 再平衡三種模式，由頁尾 script 切換 .is-active） */
+.mode-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mode-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color .3s, border-color .3s;
+}
+.mode-item b {
+  font-family: var(--font-cjk);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-second);
+  transition: color .3s;
+}
+.mode-item span { font-family: var(--font-cjk); font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
+.mode-item.is-active {
+  background: color-mix(in srgb, var(--brand) 16%, var(--bg-card));
+  border-color: var(--brand);
+}
+.mode-item.is-active b { color: var(--brand-ink); }
+.mode-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.mode-shots { position: relative; }
+.mode-shots img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.mode-shots img.is-active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .mode-item, .mode-item b, .mode-shots img { transition: none; }
+}
 .media-screen {
   width: 100%;
   height: 100%;
@@ -1067,6 +1122,7 @@ img { max-width: 100%; display: block; }
   .footer-top { flex-direction: column; gap: 28px; }
   .footer-cols { gap: 32px; }
   .feature-card { padding: 26px 22px; }
+  .mode-list { grid-template-columns: 1fr; }
   /* 手機版首圖滿版：抵銷容器左右內距，去除圓角與外框 */
   .app-hero-media {
     width: auto;

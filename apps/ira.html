@@ -229,56 +229,71 @@
         <div class="feature-body">
           <span class="feature-num">01</span>
           <h3>一眼看懂，掌握你的資產配置</h3>
-          <p>不用再翻找 Excel 或複雜表格，將股票、債券與現金比例清楚呈現，讓整體資產配置一目了然。</p>
+          <p>打開 App 就知道錢放在哪裡、比例有沒有跑掉，不用再自己整理 Excel。</p>
           <div class="chips">
             <span class="chip-sm">股票、債券與現金比例</span>
-            <span class="chip-sm">台幣／美元資產總覽</span>
-            <span class="chip-sm">圓餅圖掌握配置</span>
+            <span class="chip-sm">圓餅圖分組／幣別篩選</span>
+            <span class="chip-sm">點一下切換台幣／美元</span>
+            <span class="chip-sm">長按拖曳排序</span>
+            <span class="chip-sm">一鍵隱藏金額與股數</span>
           </div>
         </div>
-        <div class="feature-media feature-media--shot"><img src="../assets/ira-screen-1.png" alt="IRA 資產總覽畫面"></div>
+        <div class="feature-media feature-media--shot"><img src="../assets/ira-screen-overview.webp" alt="IRA 資產總覽畫面"></div>
       </article>
 
-      <article class="feature-card">
+      <article class="feature-card feature-card--modes">
         <div class="feature-body">
           <span class="feature-num">02</span>
           <h3>一鍵計算，輕鬆完成資產再平衡</h3>
-          <p>設定理想的資產比例後，App 自動計算需要買進或賣出的數量，讓每次調整都有清楚依據。</p>
+          <p>設好目標比例，每檔該買多少、賣多少，App 直接算給你。</p>
+          <div class="mode-list" aria-label="再平衡模式">
+            <button class="mode-item is-active" type="button" aria-pressed="true" aria-controls="ira-mode-shots"><b>完整再平衡</b><span>可買可賣，每檔調回目標比例</span></button>
+            <button class="mode-item" type="button" aria-pressed="false" aria-controls="ira-mode-shots"><b>薪資投入</b><span>只買低於目標的資產，不賣出</span></button>
+            <button class="mode-item" type="button" aria-pressed="false" aria-controls="ira-mode-shots"><b>定期定額</b><span>每月預算依缺口分配，可設券商扣款規則</span></button>
+          </div>
           <div class="chips">
-            <span class="chip-sm">設定目標資產配置</span>
-            <span class="chip-sm">自動計算買賣數量</span>
-            <span class="chip-sm">再平衡計算結果</span>
+            <span class="chip-sm chip-new">分層目標配置<b class="new-tag">NEW</b></span>
+            <span class="chip-sm chip-new">比例可到小數 1 位<b class="new-tag">NEW</b></span>
+            <span class="chip-sm">美股小數股</span>
+            <span class="chip-sm">券商扣款規則</span>
+            <span class="chip-sm">中文股票代號清單</span>
           </div>
         </div>
-        <div class="feature-media feature-media--shot"><img src="../assets/ira-screen-2.png" alt="IRA 再平衡計算畫面"></div>
+        <div class="feature-media feature-media--shot mode-shots" id="ira-mode-shots">
+          <img class="is-active" src="../assets/ira-rebalance-full.webp" alt="IRA 再平衡：完整再平衡模式畫面">
+          <img src="../assets/ira-rebalance-salary.webp" alt="IRA 再平衡：薪資投入模式畫面">
+          <img src="../assets/ira-rebalance-dca.webp" alt="IRA 再平衡：定期定額模式畫面">
+        </div>
       </article>
 
       <article class="feature-card">
         <div class="feature-body">
           <span class="feature-num">03</span>
           <h3>持續追蹤，看見資產配置的變化</h3>
-          <p>保存每一次投資組合快照，透過月、季、半年或年度紀錄，回顧資產配置一路走來的變化。</p>
+          <p>每一次配置都會留下紀錄，回頭看就知道資產一路怎麼變過來。</p>
           <div class="chips">
-            <span class="chip-sm">配置歷史紀錄</span>
-            <span class="chip-sm">每月／季／半年／年追蹤</span>
-            <span class="chip-sm">投資組合快照</span>
+            <span class="chip-sm">自動配置快照</span>
+            <span class="chip-sm">每月／季／半年／年回顧</span>
+            <span class="chip-sm">左右滑刪除記錄</span>
+            <span class="chip-sm">細項頁切換幣別</span>
           </div>
         </div>
-        <div class="feature-media feature-media--shot"><img src="../assets/ira-screen-3.png" alt="IRA 目標配置設定畫面"></div>
+        <div class="feature-media feature-media--shot"><img src="../assets/ira-screen-records.webp" alt="IRA 配置記錄畫面"></div>
       </article>
 
       <article class="feature-card">
         <div class="feature-body">
           <span class="feature-num">04</span>
           <h3>資產留在自己手中，安心管理每一筆數字</h3>
-          <p>支援取得可用市場報價，也能關閉連線功能完全離線使用；資料僅存於本地，讓資產管理更簡單，也更重視隱私。</p>
+          <p>價格有可靠來源，數字只留在你自己手上，用起來安心。</p>
           <div class="chips">
-            <span class="chip-sm">取得可用市場報價</span>
-            <span class="chip-sm">USD／TWD 雙幣別</span>
-            <span class="chip-sm">本地儲存與金額隱藏</span>
+            <span class="chip-sm">台美股官方盤後收盤價</span>
+            <span class="chip-sm">美股自訂報價來源</span>
+            <span class="chip-sm">一鍵離線使用</span>
+            <span class="chip-sm">資料僅存本機</span>
           </div>
         </div>
-        <div class="feature-media feature-media--shot"><img src="../assets/ira-screen-4.png" alt="IRA 配置記錄畫面"></div>
+        <div class="feature-media feature-media--shot"><img src="../assets/ira-screen-settings.webp" alt="IRA 設定畫面"></div>
       </article>
     </section>
 
@@ -290,6 +305,7 @@
         <div class="spec-row"><span class="k">費用</span><span class="v">免費版 ( 限5 個資產)、Pro版 (一次性購買)</span></div>
         <div class="spec-row"><span class="k">資料儲存</span><span class="v">僅存於本機裝置</span></div>
         <div class="spec-row"><span class="k">支援語言</span><span class="v">繁體中文</span></div>
+        <div class="spec-row"><span class="k">外觀</span><span class="v">淺色／深色模式</span></div>
       </div>
 
       <div class="why">
@@ -428,5 +444,41 @@
       </div>
     </div>
   </footer>
+  <script>
+    // 再平衡三種模式（02）：截圖每 3.5 秒輪播、模式卡同步亮起；點選可切換，
+    // 滑過或鍵盤聚焦時暫停，捲出畫面或分頁隱藏時停止，減少動態效果時不自動播放
+    (function () {
+      var card = document.querySelector('.feature-card--modes');
+      if (!card) return;
+      var tabs = card.querySelectorAll('.mode-item');
+      var shots = card.querySelectorAll('.mode-shots img');
+      if (tabs.length !== shots.length || !shots.length) return;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var cur = 0, timer = null, hover = false, focus = false, inView = !('IntersectionObserver' in window);
+      function show(i) {
+        cur = (i + shots.length) % shots.length;
+        shots.forEach(function (s, k) { s.classList.toggle('is-active', k === cur); });
+        tabs.forEach(function (t, k) {
+          t.classList.toggle('is-active', k === cur);
+          t.setAttribute('aria-pressed', k === cur ? 'true' : 'false');
+        });
+      }
+      function stop() { clearInterval(timer); timer = null; }
+      function sync() {
+        if (reduce || hover || focus || !inView || document.hidden) { stop(); return; }
+        if (!timer) timer = setInterval(function () { show(cur + 1); }, 3500);
+      }
+      tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); stop(); sync(); }); });
+      card.addEventListener('mouseenter', function () { hover = true; sync(); });
+      card.addEventListener('mouseleave', function () { hover = false; sync(); });
+      card.addEventListener('focusin', function () { focus = true; sync(); });
+      card.addEventListener('focusout', function () { focus = false; sync(); });
+      document.addEventListener('visibilitychange', sync);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(card);
+      }
+      sync();
+    })();
+  </script>
 </body>
 </html>
