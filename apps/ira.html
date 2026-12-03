@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261203">
+  <link rel="stylesheet" href="../assets/style.css?v=20261203b">
   <link rel="icon" href="../assets/icon_appsodoit.png">
 </head>
 <body class="theme-ira">
@@ -445,8 +445,9 @@
     </div>
   </footer>
   <script>
-    // 再平衡三種模式（02）：截圖每 3.5 秒輪播、模式卡同步亮起；點選可切換，
-    // 滑過或鍵盤聚焦時暫停，捲出畫面或分頁隱藏時停止，減少動態效果時不自動播放
+    // 再平衡三種模式（02）：亮起的模式卡底部有進度條，跑滿 3.5 秒就換下一張（由進度條動畫結束驅動）。
+    // 點選模式卡會切到該張並停留 8 秒，之後自動恢復輪播（電腦、手機一致）。
+    // 鍵盤聚焦、捲出畫面或分頁隱藏時暫停進度；減少動態效果時不自動播放、不顯示進度條。
     (function () {
       var card = document.querySelector('.feature-card--modes');
       if (!card) return;
@@ -454,7 +455,8 @@
       var shots = card.querySelectorAll('.mode-shots img');
       if (tabs.length !== shots.length || !shots.length) return;
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var cur = 0, timer = null, hover = false, focus = false, inView = !('IntersectionObserver' in window);
+      var HOLD = 8000;
+      var cur = 0, hold = null, kbFocus = false, inView = !('IntersectionObserver' in window);
       function show(i) {
         cur = (i + shots.length) % shots.length;
         shots.forEach(function (s, k) { s.classList.toggle('is-active', k === cur); });
@@ -463,21 +465,38 @@
           t.setAttribute('aria-pressed', k === cur ? 'true' : 'false');
         });
       }
-      function stop() { clearInterval(timer); timer = null; }
-      function sync() {
-        if (reduce || hover || focus || !inView || document.hidden) { stop(); return; }
-        if (!timer) timer = setInterval(function () { show(cur + 1); }, 3500);
+      function run() {
+        // 重新開始進度條動畫：先移除再強制重排，才會從 0 開始
+        tabs.forEach(function (t) { t.classList.remove('is-running'); });
+        void card.offsetWidth;
+        if (!reduce && !hold) tabs[cur].classList.add('is-running');
       }
-      tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); stop(); sync(); }); });
-      card.addEventListener('mouseenter', function () { hover = true; sync(); });
-      card.addEventListener('mouseleave', function () { hover = false; sync(); });
-      card.addEventListener('focusin', function () { focus = true; sync(); });
-      card.addEventListener('focusout', function () { focus = false; sync(); });
+      function sync() { card.classList.toggle('is-paused', kbFocus || !inView || document.hidden); }
+      card.addEventListener('animationend', function (e) {
+        if (e.animationName !== 'mode-progress') return;
+        show(cur + 1);
+        run();
+      });
+      tabs.forEach(function (t, k) {
+        t.addEventListener('click', function () {
+          show(k);
+          clearTimeout(hold);
+          hold = setTimeout(function () { hold = null; run(); }, HOLD);
+          run();
+        });
+      });
+      // 只有鍵盤聚焦才暫停（手機點按造成的聚焦不算，避免點完就一直停住）
+      card.addEventListener('focusin', function (e) {
+        kbFocus = !!(e.target.matches && e.target.matches(':focus-visible'));
+        sync();
+      });
+      card.addEventListener('focusout', function () { kbFocus = false; sync(); });
       document.addEventListener('visibilitychange', sync);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(card);
       }
       sync();
+      run();
     })();
   </script>
 </body>
