@@ -626,12 +626,33 @@ img { max-width: 100%; display: block; }
   border-color: var(--brand);
 }
 .mode-item.is-active b { color: var(--brand-ink); }
+/* 進度條：亮起的模式卡底部，跑滿就切下一張（animationend 由頁尾 script 監聽） */
+.mode-item { position: relative; overflow: hidden; }
+.mode-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+}
+.mode-item.is-running::after { opacity: 1; animation: mode-progress 3.5s linear forwards; }
+.feature-card--modes.is-paused .mode-item::after { animation-play-state: paused; }
+@keyframes mode-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
 .mode-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .mode-shots { position: relative; }
 .mode-shots img { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
 .mode-shots img.is-active { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .mode-item, .mode-item b, .mode-shots img { transition: none; }
+  .mode-item::after { display: none; }
 }
 .media-screen {
   width: 100%;
