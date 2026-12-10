@@ -214,29 +214,52 @@
     </section>
 
     <section class="features">
-      <article class="feature-card">
+      <article class="feature-card feature-card--modes">
         <div class="feature-body">
           <span class="feature-num">01</span>
-          <h3>記錄植物成長，留下每個珍貴瞬間</h3>
-          <p>從第一片新葉到換盆後重新長好，用照片記錄植物一路的變化，讓每一次成長都有跡可循。</p>
+          <h3>拍照辨識植物，認識身邊的綠色朋友</h3>
+          <p>不認識的植物拍一張就知道，還能從資料庫和小測驗找到適合你的植物。</p>
+          <div class="mode-list" aria-label="認識植物的方式">
+            <button class="mode-item is-active" type="button" aria-pressed="true" aria-controls="planto-discover-shots"><b>拍照辨識</b><span>拍下植物，列出可能品種與相似度</span></button>
+            <button class="mode-item" type="button" aria-pressed="false" aria-controls="planto-discover-shots"><b>植物資料庫</b><span>800 多種植物，查得到照護方式</span></button>
+            <button class="mode-item" type="button" aria-pressed="false" aria-controls="planto-discover-shots"><b>命定植物測驗</b><span>回答幾題，找出適合你的植物</span></button>
+          </div>
           <div class="chips">
-            <span class="chip-sm">成長照片日記</span>
-            <span class="chip-sm">植物專屬檔案</span>
-            <span class="chip-sm">時間軸記錄成長</span>
+            <span class="chip-sm">果樹、苔蘚也收錄</span>
+            <span class="chip-sm">每種都有養護要點</span>
+            <span class="chip-sm">物種照片</span>
           </div>
         </div>
-        <div class="feature-media feature-media--shot"><img src="../assets/planto-screen-1.png" alt="Planto 成長日記畫面"></div>
+        <div class="feature-media feature-media--shot mode-shots" id="planto-discover-shots">
+          <img class="is-active" src="../assets/planto-identify.webp" alt="Planto 拍照辨識結果畫面">
+          <img src="../assets/planto-database.webp" alt="Planto 植物資料庫畫面">
+          <img src="../assets/planto-quiz.webp" alt="Planto 命定植物測驗結果畫面">
+        </div>
       </article>
 
       <article class="feature-card">
         <div class="feature-body">
           <span class="feature-num">02</span>
-          <h3>溫柔提醒照顧，陪植物一起長大</h3>
-          <p>不再忘記澆水與日常照顧，為每株植物建立專屬紀錄，讓養植物從「怕忘記」變成輕鬆的日常。</p>
+          <h3>收編植物，建立專屬檔案</h3>
+          <p>把植物加進你的收藏，品種、學名和養護資訊都整理在同一頁。</p>
           <div class="chips">
-            <span class="chip-sm">澆水提醒</span>
-            <span class="chip-sm">個人植物管理</span>
-            <span class="chip-sm">雲端備份紀錄</span>
+            <span class="chip-sm">植物專屬檔案</span>
+            <span class="chip-sm">更換品種連動更新</span>
+            <span class="chip-sm">收編細節項目</span>
+            <span class="chip-sm">快速新增</span>
+          </div>
+        </div>
+        <div class="feature-media feature-media--shot"><img src="../assets/planto-database.webp" alt="Planto 收編新植物畫面"></div>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-body">
+          <span class="feature-num">03</span>
+          <h3>溫柔提醒照顧，陪植物一起長大</h3>
+          <p>時間到了就提醒你澆水和照顧，不用再擔心忘記。</p>
+          <div class="chips">
+            <span class="chip-sm">澆水與養護提醒</span>
+            <span class="chip-sm">滾輪設定提醒時間</span>
           </div>
         </div>
         <div class="feature-media feature-media--shot"><img src="../assets/planto-screen-2.png" alt="Planto 澆水提醒畫面"></div>
@@ -244,16 +267,40 @@
 
       <article class="feature-card">
         <div class="feature-body">
-          <span class="feature-num">03</span>
-          <h3>拍照辨識植物，探索更多綠色知識</h3>
-          <p>遇到不認識的植物就拍下來，透過圖片辨識與植物資料庫認識它，把每一次發現都收藏進自己的植物世界。</p>
+          <span class="feature-num">04</span>
+          <h3>記錄植物成長，留下每個珍貴瞬間</h3>
+          <p>用照片記錄每一次新葉和換盆，回頭看就知道植物一路怎麼長大。</p>
           <div class="chips">
-            <span class="chip-sm">拍照辨識植物</span>
-            <span class="chip-sm">800 多種植物照護資料庫</span>
-            <span class="chip-sm">收藏與探索植物</span>
+            <span class="chip-sm">成長照片日記</span>
+            <span class="chip-sm">時間軸排版</span>
+            <span class="chip-sm">照片連續滑動瀏覽</span>
+            <span class="chip-sm">雲端備份與還原</span>
           </div>
         </div>
-        <div class="feature-media feature-media--shot"><img src="../assets/planto-screen-3.png" alt="Planto 植物識別畫面"></div>
+        <div class="feature-media feature-media--shot"><img src="../assets/planto-screen-1.png" alt="Planto 成長日記畫面"></div>
+      </article>
+
+      <article class="feature-card feature-card--modes">
+        <div class="feature-body">
+          <span class="feature-num">05</span>
+          <h3>幫植物配個好盆，分享你的綠色日常</h3>
+          <p>用照片幫植物試搭盆器，再把成長的變化做成卡片分享出去。</p>
+          <div class="mode-list" aria-label="配盆與分享">
+            <button class="mode-item is-active" type="button" aria-pressed="true" aria-controls="planto-share-shots"><b>配盆試搭</b><span>放入植物和盆器照片，看搭起來的樣子</span></button>
+            <button class="mode-item" type="button" aria-pressed="false" aria-controls="planto-share-shots"><b>新舊比較</b><span>新舊照片並排，一眼看出長大多少</span></button>
+            <button class="mode-item" type="button" aria-pressed="false" aria-controls="planto-share-shots"><b>分享卡片</b><span>成長照片加上記錄日期，做成卡片分享</span></button>
+          </div>
+          <div class="chips">
+            <span class="chip-sm">改用原圖或點選去背</span>
+            <span class="chip-sm">配盆存回植物</span>
+            <span class="chip-sm">從生長記錄直接配盆</span>
+          </div>
+        </div>
+        <div class="feature-media feature-media--shot mode-shots" id="planto-share-shots">
+          <img class="is-active" src="../assets/planto-potting.webp" alt="Planto 幫植物配盆畫面">
+          <img src="../assets/planto-compare.webp" alt="Planto 新舊照片比較分享畫面">
+          <img src="../assets/planto-share.webp" alt="Planto 成長照片分享畫面">
+        </div>
       </article>
     </section>
 
@@ -388,5 +435,58 @@
       </div>
     </div>
   </footer>
+  <script>
+    // 01、05 輪播：亮起的模式卡底部有進度條，跑滿 3.5 秒就換下一張（由進度條動畫結束驅動）。
+    // 點選模式卡會切到該張並停留 8 秒，之後自動恢復輪播。每張輪播卡各自獨立運作。
+    // 鍵盤聚焦、捲出畫面或分頁隱藏時暫停進度；減少動態效果時不自動播放、不顯示進度條。
+    document.querySelectorAll('.feature-card--modes').forEach(function (card) {
+      var tabs = card.querySelectorAll('.mode-item');
+      var shots = card.querySelectorAll('.mode-shots img');
+      if (tabs.length !== shots.length || !shots.length) return;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var HOLD = 8000;
+      var cur = 0, hold = null, kbFocus = false, inView = !('IntersectionObserver' in window);
+      function show(i) {
+        cur = (i + shots.length) % shots.length;
+        shots.forEach(function (s, k) { s.classList.toggle('is-active', k === cur); });
+        tabs.forEach(function (t, k) {
+          t.classList.toggle('is-active', k === cur);
+          t.setAttribute('aria-pressed', k === cur ? 'true' : 'false');
+        });
+      }
+      function run() {
+        // 重新開始進度條動畫：先移除再強制重排，才會從 0 開始
+        tabs.forEach(function (t) { t.classList.remove('is-running'); });
+        void card.offsetWidth;
+        if (!reduce && !hold) tabs[cur].classList.add('is-running');
+      }
+      function sync() { card.classList.toggle('is-paused', kbFocus || !inView || document.hidden); }
+      card.addEventListener('animationend', function (e) {
+        if (e.animationName !== 'mode-progress') return;
+        show(cur + 1);
+        run();
+      });
+      tabs.forEach(function (t, k) {
+        t.addEventListener('click', function () {
+          show(k);
+          clearTimeout(hold);
+          hold = setTimeout(function () { hold = null; run(); }, HOLD);
+          run();
+        });
+      });
+      // 只有鍵盤聚焦才暫停（手機點按造成的聚焦不算，避免點完就一直停住）
+      card.addEventListener('focusin', function (e) {
+        kbFocus = !!(e.target.matches && e.target.matches(':focus-visible'));
+        sync();
+      });
+      card.addEventListener('focusout', function () { kbFocus = false; sync(); });
+      document.addEventListener('visibilitychange', sync);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(card);
+      }
+      sync();
+      run();
+    });
+  </script>
 </body>
 </html>
