@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261203b">
+  <link rel="stylesheet" href="../assets/style.css?v=20261211">
   <link rel="icon" href="../assets/icon_appsodoit.png">
 </head>
 <body class="theme-planto">
@@ -249,18 +249,42 @@
             <span class="chip-sm">快速新增</span>
           </div>
         </div>
-        <div class="feature-media feature-media--shot"><img src="../assets/planto-database.webp" alt="Planto 收編新植物畫面"></div>
+        <div class="feature-media feature-media--flow">
+          <figure class="flow-step">
+            <img src="../assets/planto-database.webp" alt="Planto 收編新植物畫面">
+            <figcaption>選品種收編</figcaption>
+          </figure>
+          <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          <figure class="flow-step">
+            <img src="../assets/planto-profile.webp" alt="Planto 植物專屬檔案畫面">
+            <figcaption>自動建立專屬檔案</figcaption>
+          </figure>
+        </div>
       </article>
 
-      <article class="feature-card">
+      <article class="feature-card feature-card--details">
         <div class="feature-body">
           <span class="feature-num">03</span>
           <h3>溫柔提醒照顧，陪植物一起長大</h3>
           <p>時間到了就提醒你澆水和照顧，不用再擔心忘記。</p>
-          <div class="chips">
-            <span class="chip-sm">澆水與養護提醒</span>
-            <span class="chip-sm">滾輪設定提醒時間</span>
-          </div>
+          <ul class="detail-list">
+            <li>
+              <b><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>澆水與養護提醒</b>
+              <span>澆水、施肥各自設定週期</span>
+            </li>
+            <li>
+              <b><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>滾輪設定提醒時間</b>
+              <span>滑一下就選好提醒時間</span>
+            </li>
+            <li>
+              <b><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>照顧排程一覽</b>
+              <span>未來幾天要做的事一次看</span>
+            </li>
+            <li>
+              <b><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>做完就勾選</b>
+              <span>照顧完勾一下，不怕重複</span>
+            </li>
+          </ul>
         </div>
         <div class="feature-media feature-media--shot"><img src="../assets/planto-screen-2.png" alt="Planto 澆水提醒畫面"></div>
       </article>
