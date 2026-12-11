@@ -66,7 +66,7 @@
 
 /* 各 app 主題色（重點色 + 品牌強調色） */
 .theme-ira    { --accent: #01011f; --brand: #749E44; --brand-ink: #749E44; }
-.theme-planto { --accent: #123020; --brand: #3f7a34; --brand-ink: #2f6a26; }
+.theme-planto { --accent: #123020; --brand: #3f7a34; --brand-ink: #2f6a26; --brand-tint: #DEE5D5; --detail-tint: #F4F6F2; }  /* 04 面板、03 細項的淺綠底 */
 .theme-treway { --accent: #2c1c06; --brand: #7a5a3c; --brand-ink: #5f4326; }
 .theme-packplan { --accent: #351500; --brand: #FF6B00; --brand-ink: #D65300; }
 .theme-fofo   { --accent: #2b1e12; --brand: #BF5722; --brand-ink: #A4471A; }
@@ -108,7 +108,7 @@
     --shadow-lg: 0 20px 54px rgba(0, 0, 0, .55);
   }
   .theme-ira    { --accent: #cfe0ff; --brand: #9dc46e; --brand-ink: #b7d98f; }
-  .theme-planto { --accent: #bfe7cd; --brand: #7fc96a; --brand-ink: #bfe7cd; }
+  .theme-planto { --accent: #bfe7cd; --brand: #7fc96a; --brand-ink: #bfe7cd; --brand-tint: color-mix(in srgb, #7fc96a 7%, var(--bg-card)); --detail-tint: var(--brand-tint); }
   .theme-treway { --accent: #e8d3b3; --brand: #c9a878; --brand-ink: #e8d3b3; }
   .theme-packplan { --accent: #FFD4B0; --brand: #FF8A1F; --brand-ink: #FF9C3A; }
   .theme-fofo   { --accent: #F5DCC4; --brand: #E07A3C; --brand-ink: #F09A60; }
@@ -798,7 +798,7 @@ img { max-width: 100%; display: block; }
   gap: 6px;
   padding: 16px 18px;
   border-radius: 12px;
-  background: var(--brand-tint);
+  background: var(--detail-tint, var(--brand-tint));
 }
 .detail-list b {
   display: flex;
@@ -820,18 +820,16 @@ img { max-width: 100%; display: block; }
   flex: none;
   width: 24px;
   height: 24px;
-  border-radius: 7px;
-  background: var(--brand-soft);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .detail-icon svg {
-  width: 14px;
-  height: 14px;
+  width: 19px;
+  height: 19px;
   fill: none;
   stroke: var(--brand);
-  stroke-width: 2.2;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -872,7 +870,8 @@ img { max-width: 100%; display: block; }
   .feature-card--details .detail-list li:first-child { padding-top: 0; border-top: 0; }
   .feature-card--details .detail-list b { gap: 8px; font-size: 13px; }
   .feature-card--details .detail-list li > span { font-size: 12px; }
-  .feature-card--details .detail-icon { width: 22px; height: 22px; border-radius: 6px; }
+  .feature-card--details .detail-icon { width: 20px; height: 20px; }
+  .feature-card--details .detail-icon svg { width: 18px; height: 18px; }
 }
 @media (max-width: 680px) {
   .feature-card.feature-card--details { grid-template-columns: 134px minmax(0, 1fr); column-gap: 14px; }
