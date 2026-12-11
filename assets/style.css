@@ -686,7 +686,6 @@ img { max-width: 100%; display: block; }
   color: var(--ink-muted);
   text-align: center;
 }
-.flow-step figcaption span { display: inline-block; }
 .flow-arrow {
   flex: none;
   width: 48px;
@@ -719,8 +718,8 @@ img { max-width: 100%; display: block; }
   .feature-media.feature-media--flow { gap: 8px; }
   .flow-step { flex: 1 1 0; min-width: 0; gap: 8px; }
   .flow-step img { width: 100%; max-width: 150px; height: auto; aspect-ratio: 969 / 2000; }
-  .flow-step figcaption { min-height: 36px; font-size: 12px; line-height: 18px; }
-  .flow-arrow { width: 28px; height: 28px; margin-bottom: 44px; }
+  .flow-step figcaption { font-size: 12px; line-height: 18px; }
+  .flow-arrow { width: 28px; height: 28px; margin-bottom: 26px; }
   .flow-arrow svg { width: 15px; height: 15px; }
 }
 
